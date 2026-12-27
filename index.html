@@ -598,7 +598,7 @@
     <input id="time-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
     <span id="total-time-display" class="scrubber-time">00:00</span>
   </div>
-  <div id="build-tag">BUILD v12 · ONE-TIME LOGO · 2026-12-27</div>
+  <div id="build-tag">BUILD v13 · FULLSCREEN VISUALS · 2026-12-27</div>
 </div>
 
 <div id="status">Ambient mode running. Real mode requires sharing audio.</div>
@@ -977,7 +977,7 @@ favBtn.addEventListener('click', () => {
 /* FIX: no confirm() before the picker (it consumed the click's user-activation, so Chrome refused the picker).
    If a reconnect fails, the next click goes straight to choosing a new folder instead of looping on reconnect.
    Real error reasons are shown in the status bar. */
-const BUILD = 'v12';
+const BUILD = 'v13';
 let fsRetry = false;   // a folder action failed while in fullscreen: leave fullscreen first next time
 folderBtn.addEventListener('click', async () => {
   console.log('[DART VIZ ' + BUILD + '] folder click', { hasHandle: Store.hasHandle, linked: Store.linked, embedded: embeddedFrame, secure: window.isSecureContext, api: Store.supported });
@@ -1090,7 +1090,7 @@ applyVideoFill(); applyVideoZoom();
 /* Player controls on/off (off = clean classic fit like the old visualizer) */
 let playerControls = true, resumeAt = 0;
 try { if (JSON.parse(localStorage.getItem('yt_viz_prefs') || '{}').playerControls === false) playerControls = false; } catch {}
-const yvars = () => { const v = { autoplay: 1, controls: playerControls ? 1 : 0, modestbranding: 1, rel: 0, playsinline: 1 }; if (resumeAt > 1) v.start = Math.floor(resumeAt); resumeAt = 0; return v; };
+const yvars = () => { const v = { autoplay: 1, controls: playerControls ? 1 : 0, fs: 0, modestbranding: 1, rel: 0, playsinline: 1 }; if (resumeAt > 1) v.start = Math.floor(resumeAt); resumeAt = 0; return v; };
 function applyPlayerControls() { document.body.classList.toggle('vctl-off', !playerControls); $('vctl-btn').textContent = playerControls ? '🎛️ Controls: On' : '🎛️ Controls: Off'; }
 function togglePlayerControls() {
   playerControls = !playerControls; applyPlayerControls(); savePrefs();
@@ -1132,8 +1132,8 @@ function setIframeVideo(id) {
   player = null;
   const t = freshTarget();
   const f = document.createElement('iframe');
-  f.setAttribute('allow', 'autoplay; encrypted-media'); f.setAttribute('allowfullscreen', 'true');
-  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=${playerControls ? 1 : 0}&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=${id}&mute=1${resumeAt > 1 ? '&start=' + Math.floor(resumeAt) : ''}`; resumeAt = 0;
+  f.setAttribute('allow', 'autoplay; encrypted-media');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=${playerControls ? 1 : 0}&fs=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=${id}&mute=1${resumeAt > 1 ? '&start=' + Math.floor(resumeAt) : ''}`; resumeAt = 0;
   f.title = "YouTube video player";
   t.appendChild(f);
 }
@@ -2307,6 +2307,14 @@ Intro.whenDone(() => setTimeout(() => {
   logo.classList.add('gone');
   setTimeout(() => { logo.remove(); document.body.classList.add('logo-gone'); }, 1300);
 }, 5000));
+
+/* v13: fullscreen must always be the whole page, so the visualizer stays on screen */
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement && document.fullscreenElement.tagName === 'IFRAME') {
+    document.exitFullscreen().catch(() => {});
+    setStatus('Use the Fullscreen button or press F to keep the visualizer on screen.', 5000);
+  }
+});
 
 Intro.start(storeReady);
 loop();
