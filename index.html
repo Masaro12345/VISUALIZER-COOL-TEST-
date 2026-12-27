@@ -466,6 +466,17 @@
   #fx-eq label { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   #fx-eq input { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 118px; accent-color: var(--accent); }
   #fx-status { color: var(--ok); }
+  /* ===== v11 AUTO-HIDE ===== */
+  #toggle-panel, #reveal-player, #v8-hud { transition: opacity .6s ease, visibility .6s; }
+  #ui-shield { position: fixed; inset: 0; z-index: 8; display: none; cursor: none; }
+  body.ui-idle, body.ui-idle * { cursor: none !important; }
+  body.ui-idle #ui-shield { display: block; }
+  body.ui-idle :is(#panel, #brand-logo-container, #toggle-panel, #reveal-player, #status, #credit, #v8-hud, #preview-card) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity 1.2s ease, visibility 1.2s !important; }
+  /* ===== v12 ONE-TIME LOGO ===== */
+  #brand-logo-container.gone { opacity: 0 !important; visibility: hidden !important; pointer-events: none; transition: opacity 1.2s ease, visibility 1.2s; }
+  #credit { transition: opacity .45s, visibility .45s, transform .55s cubic-bezier(.16,1,.3,1), left .7s cubic-bezier(.16,1,.3,1); }
+  body.logo-gone #credit { left: 20px; max-width: min(440px, calc(100vw - 230px)); }
+  @media (max-width: 760px) { body.logo-gone #credit { left: 10px; max-width: calc(100vw - 122px); } }
 </style>
 </head>
 <body>
@@ -521,6 +532,7 @@
   </div>
 </div>
 
+<div id="ui-shield" aria-hidden="true"></div>
 <div id="video-stage">
   <div id="yt-player-target"></div>
   <div id="placeholder-msg">Paste a YouTube link or video ID above and hit Load<br>to set the background.</div>
@@ -586,7 +598,7 @@
     <input id="time-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
     <span id="total-time-display" class="scrubber-time">00:00</span>
   </div>
-  <div id="build-tag">BUILD v10 · EFFECTS · 2026-12-27</div>
+  <div id="build-tag">BUILD v12 · ONE-TIME LOGO · 2026-12-27</div>
 </div>
 
 <div id="status">Ambient mode running. Real mode requires sharing audio.</div>
@@ -893,7 +905,6 @@ const previewCard = $('preview-card'), previewImg = $('preview-img'), previewTit
 const statusEl = $('status'), panelEl = $('panel'), placeholderEl = $('placeholder-msg'), themeSelectEl = $('theme-select');
 const timeSlider = $('time-slider'), currTimeDisplay = $('curr-time-display'), totalTimeDisplay = $('total-time-display');
 
-setTimeout(() => $('brand-logo-container').classList.add('faded'), 120000);
 
 let player = null, currentSpeed = 1, vizStyle = 'bars', currentVideoId = null, currentVideoTitle = 'YouTube Video';
 let favPage = 1, isUserScrubbing = false, statusTimer = null, previewToken = 0, previewHideTimer = null;
@@ -966,7 +977,7 @@ favBtn.addEventListener('click', () => {
 /* FIX: no confirm() before the picker (it consumed the click's user-activation, so Chrome refused the picker).
    If a reconnect fails, the next click goes straight to choosing a new folder instead of looping on reconnect.
    Real error reasons are shown in the status bar. */
-const BUILD = 'v10';
+const BUILD = 'v12';
 let fsRetry = false;   // a folder action failed while in fullscreen: leave fullscreen first next time
 folderBtn.addEventListener('click', async () => {
   console.log('[DART VIZ ' + BUILD + '] folder click', { hasHandle: Store.hasHandle, linked: Store.linked, embedded: embeddedFrame, secure: window.isSecureContext, api: Store.supported });
@@ -2023,7 +2034,6 @@ const V8 = (() => {
     if (S.auto && Date.now() > autoAt) { if (autoAt) shuffleLook(); autoAt = Date.now() + S.auto * 1000; }
     const hud = $('v8-hud'); hud.textContent = '';
     if (S.hud && !$('intro-screen').offsetParent && $('intro-screen').style.display === 'none') {
-      const clock = document.createElement('b'); clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); hud.appendChild(clock);
       [mode === 'real' && bpm ? '≈ ' + bpm + ' BPM' : '', A !== null ? 'LOOP ' + formatTime(A) + ' – ' + (B === null ? '…' : formatTime(B)) : '', left]
         .filter(Boolean).forEach(x => { const e = document.createElement('div'); e.textContent = shorten(x, 42); hud.appendChild(e); });
     }
@@ -2266,6 +2276,37 @@ const V9 = (() => {
   }, 250);
   return { looped, hold: () => { held = true; } };
 })();
+
+/* ===================== v11: AUTO-HIDE UI ===================== */
+(() => {
+  const DELAY = 3500;
+  let timer = null, x = -1, y = -1;
+  const busy = () => $('intro-screen').style.display !== 'none' || $('folder-report').classList.contains('show') ||
+    !!document.querySelector('.v8-layer.show, #panel:hover, #credit:hover, #brand-logo-container:hover, #toggle-panel:hover, #reveal-player:hover');
+  function sleepUI() {
+    if (busy()) return arm();
+    const el = document.activeElement;
+    if (el && el.matches('#panel input, #panel select')) el.blur();
+    document.body.classList.add('ui-idle');
+  }
+  function arm() {
+    clearTimeout(timer);
+    // give more time while someone is in a text box or menu
+    timer = setTimeout(sleepUI, document.activeElement?.matches('#panel input[type=text], #panel select') ? 15000 : DELAY);
+  }
+  function wake() { document.body.classList.remove('ui-idle'); arm(); }
+  addEventListener('pointermove', e => { if (e.screenX === x && e.screenY === y) return; x = e.screenX; y = e.screenY; wake(); }, { capture: true, passive: true });
+  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'dragenter', 'focus'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  Intro.whenDone(wake);
+})();
+
+/* v12: the logo is shown once after the intro, then removed for good */
+Intro.whenDone(() => setTimeout(() => {
+  const logo = $('brand-logo-container');
+  logo.classList.add('gone');
+  setTimeout(() => { logo.remove(); document.body.classList.add('logo-gone'); }, 1300);
+}, 5000));
 
 Intro.start(storeReady);
 loop();
