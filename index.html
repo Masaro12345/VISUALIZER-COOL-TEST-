@@ -411,6 +411,61 @@
   #folder-report .row { display: flex; gap: 10px; justify-content: flex-end; }
   #folder-report button { background: #080d18; border: 1px solid rgba(0, 210, 255, 0.35); color: var(--accent); padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
   #folder-report button:hover { background: rgba(0, 210, 255, 0.25); }
+  /* ===== v8 STUDIO ===== */
+  #panel { backdrop-filter: blur(14px); border-radius: 18px; box-shadow: 0 12px 44px color-mix(in srgb, var(--accent) 22%, transparent); }
+  #panel .v8-btn { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, #080d18), #080d18); }
+  .v8-layer { position: fixed; z-index: 200; color: #e0f2fe; background: rgba(7,11,21,.96); border: 1px solid var(--panel-border); box-shadow: 0 20px 70px rgba(0,0,0,.65); display: none; }
+  .v8-layer.show { display: flex; flex-direction: column; }
+  .v8-drawer { top: 0; right: 0; bottom: 0; width: min(390px, 100%); padding: 16px; gap: 12px; overflow: auto; }
+  .v8-modal { top: 10dvh; left: 50%; transform: translateX(-50%); width: min(600px, calc(100% - 24px)); max-height: 78dvh; padding: 16px; gap: 10px; border-radius: 16px; overflow: hidden; }
+  .v8-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .v8-head h2 { margin: 0; font-size: 15px; letter-spacing: .14em; color: var(--accent); }
+  .v8-layer h3 { margin: 8px 0 0; font-size: 11px; letter-spacing: .2em; color: var(--ok); text-transform: uppercase; }
+  .v8-layer button, .v8-layer select, .v8-layer input[type=text], .v8-layer input[type=search] { background: #0a1120; color: #e0f2fe; border: 1px solid rgba(0,210,255,.3); border-radius: 8px; padding: 9px 11px; font: 600 12.5px inherit; font-family: inherit; min-width: 0; }
+  .v8-layer button { cursor: pointer; }
+  .v8-layer button:hover, .v8-layer button.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, #0a1120); }
+  .v8-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v8-row { display: flex; align-items: center; gap: 8px; }
+  .v8-row > label { flex: 0 0 108px; font-size: 12px; color: rgba(224,242,254,.75); }
+  .v8-row > input[type=range], .v8-row > select { flex: 1; accent-color: var(--accent); }
+  .v8-list { display: flex; flex-direction: column; gap: 5px; overflow: auto; min-height: 0; }
+  .v8-item { display: flex; gap: 5px; align-items: stretch; }
+  .v8-item > button:first-child { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v8-note { font-size: 11.5px; line-height: 1.55; color: rgba(180,220,255,.6); margin: 0; }
+  .v8-keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 12.5px; overflow: auto; }
+  .v8-keys kbd { border: 1px solid var(--panel-border); border-radius: 5px; padding: 1px 8px; font: 11px ui-monospace, monospace; color: var(--accent); justify-self: start; }
+  #v8-hud { position: fixed; z-index: 9; left: 16px; bottom: 16px; text-align: left; pointer-events: none; font: 600 11px ui-monospace, Consolas, monospace; letter-spacing: .14em; color: rgba(224,242,254,.75); text-shadow: 0 1px 6px #000; max-width: min(340px, 60vw); }
+  #v8-hud b { display: block; font-size: 22px; color: var(--accent); }
+  #v8-drop { position: fixed; inset: 14px; z-index: 250; display: none; align-items: center; justify-content: center; border: 2px dashed var(--accent); border-radius: 20px; background: rgba(2,6,15,.82); color: #e0f2fe; font-size: 18px; pointer-events: none; }
+  #v8-drop.show { display: flex; }
+  body.player-controls-visible #v8-hud { visibility: hidden; }
+  body.v8-zen #panel, body.v8-zen #brand-logo-container, body.v8-zen #toggle-panel, body.v8-zen #reveal-player, body.v8-zen #status, body.v8-zen #v8-hud { opacity: 0 !important; visibility: hidden !important; }
+  @media (max-width: 560px) { #v8-hud { display: none; } }
+  /* ===== v9 CREDIT BAR + LOOP ===== */
+  #credit { position: fixed; top: 20px; left: 204px; z-index: 105; display: flex; align-items: center; height: 58px; max-width: min(440px, calc(100vw - 410px)); padding: 6px; border-radius: 14px; overflow: hidden;
+    background: rgba(8,12,22,.88); border: 1px solid var(--panel-border); backdrop-filter: blur(10px); color: #e0f2fe;
+    opacity: 0; visibility: hidden; transform: translateX(-24px); transition: opacity .45s, visibility .45s, transform .55s cubic-bezier(.16,1,.3,1); }
+  #credit.show { opacity: 1; visibility: visible; transform: none; }
+  #credit::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); transform-origin: left; transform: scaleX(0); transition: transform .8s cubic-bezier(.16,1,.3,1) .2s; }
+  #credit.open::after { transform: scaleX(1); }
+  #credit-thumb { flex: none; width: 62px; height: 44px; border: 0; padding: 0; border-radius: 9px; cursor: pointer; background: #0a1120 center / cover no-repeat; color: var(--accent); font-size: 18px; }
+  #credit-body { min-width: 0; max-width: 0; opacity: 0; white-space: nowrap; transition: max-width .7s cubic-bezier(.16,1,.3,1), opacity .35s, margin .5s; }
+  #credit.open #credit-body { max-width: 360px; opacity: 1; margin: 0 8px 0 11px; }
+  #credit-title { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  #credit-meta { display: flex; gap: 10px; align-items: center; margin-top: 3px; font-size: 11px; color: rgba(224,242,254,.65); }
+  #credit-meta a { color: var(--accent); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+  #credit-meta a:hover { text-decoration: underline; }
+  #credit-orig { flex: none; }
+  #credit-loop { flex: none; color: var(--ok); font-weight: 700; }
+  body.v8-zen #credit { opacity: 0; visibility: hidden; }
+  @media (max-width: 760px) { #credit { top: 12px; left: 64px; max-width: calc(100vw - 176px); height: 46px; } #credit-thumb { width: 44px; height: 32px; } #credit-orig { display: none; }
+    body.has-credit .brand-text-wrap { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #credit, #credit-body, #credit::after { transition: none; } }
+  /* ===== v10 EFFECTS ===== */
+  #fx-eq { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; text-align: center; font: 600 9px ui-monospace, Consolas, monospace; color: rgba(224,242,254,.65); }
+  #fx-eq label { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  #fx-eq input { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 118px; accent-color: var(--accent); }
+  #fx-status { color: var(--ok); }
 </style>
 </head>
 <body>
@@ -458,6 +513,14 @@
   <div class="brand-text-wrap"><span class="brand-title">Dart Viz</span><span class="brand-subtitle">Audio-Visualizer</span></div>
 </div>
 
+<div id="credit" role="complementary" aria-label="Video credit">
+  <button id="credit-thumb" title="Show or hide credit" aria-label="Show or hide video credit"></button>
+  <div id="credit-body">
+    <div id="credit-title"></div>
+    <div id="credit-meta"><a id="credit-author" target="_blank" rel="noopener noreferrer"></a><a id="credit-orig" target="_blank" rel="noopener noreferrer">Original ↗</a><span id="credit-loop"></span></div>
+  </div>
+</div>
+
 <div id="video-stage">
   <div id="yt-player-target"></div>
   <div id="placeholder-msg">Paste a YouTube link or video ID above and hit Load<br>to set the background.</div>
@@ -500,6 +563,8 @@
   <select id="viz-style-select" aria-label="Visualizer Style">
     <option value="bars" selected>📊 Bars Style</option><option value="wave">⚡ Rapid Wave Style</option>
     <option value="sea_wave">🌊 Sea Waves Style</option><option value="radial">💫 Radial Ring Style</option>
+    <option value="galaxy">🌌 Galaxy Style</option><option value="tunnel">🌀 Warp Tunnel Style</option>
+    <option value="terrain">⛰️ Sound Mountains Style</option><option value="matrix">🟩 Code Rain Style</option>
   </select>
   <button id="fs-btn" title="Browser fullscreen (F or double-click)">⛶ Fullscreen</button>
   <select id="vzoom-select" aria-label="Video zoom" title="Zoom in to remove black bars baked into the video (+ / - keys)"><option value="1">🔍 Zoom 100%</option><option value="1.15">🔍 Zoom 115%</option><option value="1.3">🔍 Zoom 130%</option><option value="1.5">🔍 Zoom 150%</option><option value="1.75">🔍 Zoom 175%</option><option value="2">🔍 Zoom 200%</option></select>
@@ -509,15 +574,86 @@
   <button id="sim-btn">Use Ambient Mode</button>
   <select id="theme-select" aria-label="Visual theme"></select>
 
+  <button id="v9-loop" class="v8-btn" title="What happens when a video ends">🔁 Loop: On</button>
+  <button id="v10-open-fx" class="v8-btn" title="Audio effects (E)">🎚️ Effects</button>
+  <button id="v8-open-studio" class="v8-btn" title="Studio (S)">✨ Studio</button>
+  <button id="v8-open-library" class="v8-btn" title="Library (L)">📚 Library</button>
+  <button id="v8-open-search" class="v8-btn" title="Quick search (Ctrl+K)">🔎 Search</button>
+  <button id="v8-open-help" class="v8-btn" title="Help (?)">❓ Help</button>
+
   <div class="scrubber-group">
     <span id="curr-time-display" class="scrubber-time">00:00</span>
     <input id="time-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
     <span id="total-time-display" class="scrubber-time">00:00</span>
   </div>
-  <div id="build-tag">BUILD v7 · NEW LOGO · 2026-11-27</div>
+  <div id="build-tag">BUILD v10 · EFFECTS · 2026-12-27</div>
 </div>
 
 <div id="status">Ambient mode running. Real mode requires sharing audio.</div>
+
+<div id="v8-hud" aria-hidden="true"></div>
+<div id="v8-drop">Drop a song to visualize it</div>
+<input type="file" id="v8-audio-file" accept="audio/*,video/mp4,video/webm" multiple style="display:none">
+
+<aside class="v8-layer v8-drawer" id="v8-studio" role="dialog" aria-label="Studio">
+  <div class="v8-head"><h2>✨ STUDIO</h2><button data-close>✕</button></div>
+  <h3>Sound source</h3>
+  <div class="v8-grid"><button data-act="file">🎵 Play my audio files</button><button data-act="mic">🎤 Use microphone</button><button data-act="tab">🖥️ Share tab audio</button><button data-act="ambient">🌙 Ambient</button></div>
+  <h3>Player</h3>
+  <div class="v8-grid"><button data-act="play">⏯ Play / Pause</button><button data-act="mute">🔇 Mute</button><button data-act="prev">⏮ Previous favorite</button><button data-act="next">⏭ Next favorite</button></div>
+  <div class="v8-row"><label for="v8-volume">Volume</label><input type="range" id="v8-volume" min="0" max="100"></div>
+  <div class="v8-row"><label for="v8-end">When video ends</label><select id="v8-end"><option value="one">Repeat it</option><option value="next">Next favorite</option><option value="shuffle">Shuffle favorites</option></select></div>
+  <div class="v8-row"><label for="v8-sleep">Sleep timer</label><select id="v8-sleep"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></div>
+  <h3>Loop a section &amp; bookmarks</h3>
+  <div class="v8-grid"><button data-act="a">Set A  [</button><button data-act="b">Set B  ]</button><button data-act="clearab">Clear loop</button><button data-act="mark">🔖 Bookmark this moment</button></div>
+  <div class="v8-list" id="v8-marks"></div>
+  <h3>Look</h3>
+  <div class="v8-row"><label for="v8-auto">Auto-DJ</label><select id="v8-auto"><option value="0">Off</option><option value="15">Change every 15s</option><option value="30">Change every 30s</option><option value="60">Change every 60s</option></select></div>
+  <div class="v8-row"><label for="v8-sens">Sensitivity</label><input type="range" id="v8-sens" min="0.5" max="2" step="0.05"></div>
+  <div class="v8-row"><label for="v8-flash">Beat flash</label><input type="range" id="v8-flash" min="0" max="1" step="0.05"></div>
+  <div class="v8-row"><label for="v8-shake">Beat zoom</label><input type="range" id="v8-shake" min="0" max="2" step="0.1"></div>
+  <div class="v8-grid"><button data-act="hud">📟 Info display</button><button data-act="zen">🧘 Zen mode (Z)</button><button data-act="wake">☕ Keep screen awake</button><button data-act="shot">📸 Save snapshot</button></div>
+  <p class="v8-note">Bookmarks are included in your backup files. Snapshot saves the visualizer only, because browsers do not allow copying the YouTube picture.</p>
+</aside>
+
+<aside class="v8-layer v8-drawer" id="v10-fx" role="dialog" aria-label="Audio effects">
+  <div class="v8-head"><h2>🎚️ EFFECTS</h2><button data-close>✕</button></div>
+  <p class="v8-note" id="fx-status"></p>
+  <div class="v8-grid"><button data-act="file">🎵 Play my audio files</button><button data-act="othertab">🖥️ Effects on another tab</button></div>
+  <div class="v8-row"><label for="fx-preset">Preset</label><select id="fx-preset"></select></div>
+  <div class="v8-grid"><button id="fx-on">Effects: On</button><button id="fx-reset">Reset</button></div>
+  <h3>Equalizer (dB)</h3>
+  <div id="fx-eq"></div>
+  <h3>Effects</h3>
+  <div id="fx-sliders" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="v8-row"><label for="fx-pitch">Speed changes pitch</label><input type="checkbox" id="fx-pitch"></div>
+  <p class="v8-note">Speed uses the speed menu in the main panel. Effects cannot change the video inside this page. For YouTube, open it in a second tab, press “Effects on another tab” and pick that tab with audio sharing on (Chrome or Edge on a computer).</p>
+</aside>
+
+<aside class="v8-layer v8-drawer" id="v8-library" role="dialog" aria-label="Library">
+  <div class="v8-head"><h2>📚 LIBRARY</h2><button data-close>✕</button></div>
+  <input type="search" id="v8-search" placeholder="Search your videos" aria-label="Search library">
+  <div class="v8-grid"><button id="v8-tab-fav" class="on">⭐ Favorites</button><button id="v8-tab-his">📜 History</button></div>
+  <div class="v8-list" id="v8-libitems"></div>
+</aside>
+
+<div class="v8-layer v8-modal" id="v8-palette" role="dialog" aria-label="Quick search">
+  <input type="search" id="v8-q" placeholder="Type a command, style, theme or video name…" autocomplete="off" aria-label="Quick search">
+  <div class="v8-list" id="v8-results"></div>
+</div>
+
+<div class="v8-layer v8-modal" id="v8-help" role="dialog" aria-label="Help">
+  <div class="v8-head"><h2>❓ HELP</h2><button data-close>✕</button></div>
+  <div class="v8-keys">
+    <kbd>Ctrl K  or  /</kbd><span>Search every command and video</span>
+    <kbd>Space</kbd><span>Play / pause</span><kbd>← →</kbd><span>Skip 5 seconds</span><kbd>↑ ↓</kbd><span>Volume</span>
+    <kbd>M</kbd><span>Mute</span><kbd>N / P</kbd><span>Next / previous favorite</span>
+    <kbd>[ ]</kbd><span>Set loop start / end</span><kbd>B</kbd><span>Bookmark this moment</span><kbd>R</kbd><span>Resume where you left off</span>
+    <kbd>E</kbd><span>Audio effects</span><kbd>S</kbd><span>Studio</span><kbd>L</kbd><span>Library</span><kbd>Z</kbd><span>Zen mode</span>
+    <kbd>H F V C + −</kbd><span>Menu, fullscreen, video fill, controls, zoom</span>
+  </div>
+  <p class="v8-note"><b>Visuals not following the music?</b> Choose “Share tab audio”, pick this tab, and tick <b>Share tab audio</b>. Or drop an audio file onto the page. The microphone also works.</p>
+</div>
 
 <div id="folder-report" role="dialog" aria-modal="true" aria-labelledby="folder-report-title">
   <div class="box">
@@ -538,7 +674,8 @@ const Store = (() => {
   const LS_FAV='yt_viz_favorites', LS_HIST='yt_viz_history', LS_BAK='yt_viz_backup_copy';
   const MAIN_FILE='dart_viz_data.json', LIST_FILE='favorites_readable.txt';
   const HIST_MAX=25;
-  const data = { favorites: [], history: [] };
+  const data = { favorites: [], history: [], marks: {} };
+  const addMarks = m => { if (!m || typeof m !== 'object') return; Object.keys(m).forEach(k => { const t = (Array.isArray(m[k]) ? m[k] : []).filter(n => Number.isFinite(n) && n >= 0); if (t.length && k !== '__proto__') data.marks[k] = [...new Set([...(Array.isArray(data.marks[k]) ? data.marks[k] : []), ...t])].sort((a, b) => a - b); }); };
   let dirHandle = null, dirOK = false, onChange = () => {}, timer = null, lastRaw = '', step = '';
   const mark = x => { step = x; try { console.log('[DART VIZ] step:', x); } catch {} };
   /* A step that never finishes must become a visible error instead of a silent hang. */
@@ -566,14 +703,14 @@ const Store = (() => {
   };
   const merge = (a, b) => clean([...a, ...b]);
   const lsRead = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
-  const snapshot = () => JSON.stringify({ app: 'DART VIZ', version: 2, savedAt: new Date().toISOString(), favorites: data.favorites, history: data.history }, null, 2);
+  const snapshot = () => JSON.stringify({ app: 'DART VIZ', version: 2, savedAt: new Date().toISOString(), favorites: data.favorites, history: data.history, marks: data.marks }, null, 2);
   const readableList = () => data.favorites.map((f, i) => `${i + 1}. ${f.title}\n   https://youtu.be/${f.id}`).join('\n') + '\n';
 
   function absorb(obj) {
     if (!obj) return 0;
     const before = data.favorites.length;
     if (Array.isArray(obj)) data.favorites = merge(data.favorites, obj);
-    else { data.favorites = merge(data.favorites, obj.favorites); data.history = merge(data.history, obj.history).slice(0, HIST_MAX); }
+    else { data.favorites = merge(data.favorites, obj.favorites); data.history = merge(data.history, obj.history).slice(0, HIST_MAX); addMarks(obj.marks); }
     return data.favorites.length - before;
   }
 
@@ -634,7 +771,7 @@ const Store = (() => {
   async function persistAll() {
     try { localStorage.setItem(LS_FAV, JSON.stringify(data.favorites)); localStorage.setItem(LS_HIST, JSON.stringify(data.history)); localStorage.setItem(LS_BAK, snapshot()); } catch {}
     mark('saving to browser storage');
-    await idbSet('data', { favorites: data.favorites, history: data.history });
+    await idbSet('data', { favorites: data.favorites, history: data.history, marks: data.marks });
     mark('writing to folder');
     await writeFolder();
   }
@@ -829,7 +966,7 @@ favBtn.addEventListener('click', () => {
 /* FIX: no confirm() before the picker (it consumed the click's user-activation, so Chrome refused the picker).
    If a reconnect fails, the next click goes straight to choosing a new folder instead of looping on reconnect.
    Real error reasons are shown in the status bar. */
-const BUILD = 'v7';
+const BUILD = 'v10';
 let fsRetry = false;   // a folder action failed while in fullscreen: leave fullscreen first next time
 folderBtn.addEventListener('click', async () => {
   console.log('[DART VIZ ' + BUILD + '] folder click', { hasHandle: Store.hasHandle, linked: Store.linked, embedded: embeddedFrame, secure: window.isSecureContext, api: Store.supported });
@@ -1011,8 +1148,8 @@ async function startPlayer(id) {
     videoId: id,
     playerVars: yvars(),
     events: {
-      onReady: e => { e.target.playVideo(); e.target.setPlaybackRate(currentSpeed); },
-      onStateChange: e => { if (e.data === 0) { e.target.seekTo(0, true); e.target.playVideo(); } },
+      onReady: e => { e.target.playVideo(); e.target.setPlaybackRate(currentSpeed); V8.onReady(e.target); },
+      onStateChange: e => { if (e.data === 0) V8.ended(e.target); },
       onError: () => { setStatus('Embed error — using fallback player.'); setIframeVideo(id); }
     }
   });
@@ -1020,6 +1157,7 @@ async function startPlayer(id) {
 function loadVideoFromInput() {
   const id = extractVideoId(inputEl.value);
   if (!id) return setStatus('Could not read a video ID — check the link.');
+  V8.stopSources();
   placeholderEl.style.display = 'none';
   currentVideoId = id; currentVideoTitle = 'YouTube Video';
   addToHistory(id); renderFavBtn();
@@ -1057,7 +1195,7 @@ THEMES.forEach((t, i) => { const o = document.createElement('option'); o.value =
 try {
   const prefs = JSON.parse(localStorage.getItem('yt_viz_prefs') || '{}');
   if (THEMES[prefs.theme]) { currentTheme = THEMES[prefs.theme]; themeSelectEl.value = prefs.theme; }
-  if (['bars', 'wave', 'sea_wave', 'radial'].includes(prefs.style)) { vizStyle = prefs.style; vizStyleSelectEl.value = prefs.style; }
+  if ([...vizStyleSelectEl.options].some(o => o.value === prefs.style)) { vizStyle = prefs.style; vizStyleSelectEl.value = prefs.style; }
 } catch {}
 const savePrefs = () => { try { localStorage.setItem('yt_viz_prefs', JSON.stringify({ theme: THEMES.indexOf(currentTheme), style: vizStyle, videoFill, videoZoom, playerControls })); } catch {} };
 themeSelectEl.addEventListener('change', e => { currentTheme = THEMES[parseInt(e.target.value, 10)] || THEMES[0]; savePrefs(); });
@@ -1280,8 +1418,8 @@ function drawRadial(values, pulse, theme) {
   drawParticles();
 }
 
-const applyCameraPulse = k => { vizWrap.style.transform = `scale(${1 + Math.min(.03, k * .03)})`; };
-const applySnareFlash = s => { snareFlashEl.style.opacity = String(Math.min(.25, s * .25)); };
+const applyCameraPulse = k => { vizWrap.style.transform = `scale(${1 + Math.min(.03, k * .03) * V8.S.shake})`; };
+const applySnareFlash = s => { snareFlashEl.style.opacity = String(Math.min(.25, s * .25) * V8.S.flash); };
 let vizGain = 1;
 const gainBuf = new Float32Array(HALF_BARS);
 function render(values, kick) {
@@ -1289,9 +1427,15 @@ function render(values, kick) {
     for (let i = 0; i < HALF_BARS; i++) gainBuf[i] = values[i] * vizGain;
     values = gainBuf; kick *= vizGain; vizWrap.style.opacity = String(vizGain);
   } else if (vizWrap.style.opacity) vizWrap.style.opacity = '';
+  V8.beat(kick);
+  if (V8.S.sens !== 1) { for (let i = 0; i < HALF_BARS; i++) gainBuf[i] = Math.min(1, values[i] * V8.S.sens); values = gainBuf; }
   if (vizStyle === 'wave') drawWave(kick, currentTheme);
   else if (vizStyle === 'sea_wave') drawSeaWave(values, kick, currentTheme);
   else if (vizStyle === 'radial') drawRadial(values, kick, currentTheme);
+  else if (vizStyle === 'galaxy') drawGalaxy(values, kick, currentTheme);
+  else if (vizStyle === 'tunnel') drawTunnel(values, kick, currentTheme);
+  else if (vizStyle === 'terrain') drawTerrain(values, kick, currentTheme);
+  else if (vizStyle === 'matrix') drawMatrix(values, kick, currentTheme);
   else drawBars(values, kick, currentTheme);
 }
 
@@ -1347,6 +1491,7 @@ async function enableRealAudio() {
     const tracks = stream.getAudioTracks();
     if (!tracks.length) { setStatus('No audio track shared! Staying in ambient mode.', 6000); stream.getTracks().forEach(t => t.stop()); return false; }
     stream.getVideoTracks().forEach(t => t.stop());
+    V8.stopSources();
     if (audioCtx) { try { audioCtx.close(); } catch {} }
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1355,7 +1500,8 @@ async function enableRealAudio() {
     dataArray = new Uint8Array(analyser.frequencyBinCount); timeDataArray = new Uint8Array(analyser.fftSize);
     updateBinIndices(analyser.frequencyBinCount, audioCtx.sampleRate);
     src.connect(analyser); mode = 'real'; setStatus('Audio-reactive mode engaged!');
-    tracks[0].addEventListener('ended', () => { mode = 'ambient'; setStatus('Audio sharing ended — back to ambient.'); });
+    const myCtx = audioCtx;
+    tracks[0].addEventListener('ended', () => { if (audioCtx !== myCtx) return; mode = 'ambient'; setStatus('Audio sharing ended — back to ambient.'); });
     return true;
   } catch (e) { if (e && e.name === 'InvalidStateError') return 'gesture'; setStatus('Audio capture cancelled — ambient mode.'); return false; }
 }
@@ -1579,6 +1725,548 @@ const storeReady = Store.init(refreshUI).then(r => {
     }
   });
 });
+/* ===================== v10 AUDIO EFFECTS ===================== */
+const FX = (() => {
+  const KEY = 'yt_viz_fx', HZ = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+  const SLIDERS = [['pre', 'Preamp', -12, 12, 1], ['bass', 'Bass boost', 0, 15, 1], ['reverb', 'Reverb', 0, 1, .05], ['echo', 'Echo', 0, 1, .05], ['width', 'Stereo width', 0, 2, .1], ['spin', '8D spin', 0, 1, .05], ['level', 'Even volume', 0, 1, .05]];
+  const flat = () => ({ eq: HZ.map(() => 0), pre: 0, bass: 0, reverb: 0, echo: 0, width: 1, spin: 0, level: 0 });
+  const PRESETS = {
+    'Flat': {}, 'Bass Booster': { eq: [6, 5, 4, 2, 0, 0, 0, 0, 0, 0], bass: 5, pre: -4 }, 'Rock': { eq: [5, 4, 2, -1, -2, 0, 2, 4, 5, 5], pre: -4 },
+    'Pop': { eq: [-1, 0, 2, 4, 5, 3, 1, 0, -1, -1], pre: -3 }, 'Vocal Clear': { eq: [-4, -3, -2, 0, 3, 5, 4, 3, 1, 0], pre: -3 },
+    'Night (quiet listening)': { level: .8, eq: [-3, -2, 0, 0, 1, 2, 2, 1, 0, -1] }, 'Concert Hall': { reverb: .55, width: 1.4, pre: -2 },
+    '8D Audio': { spin: .8, reverb: .2, width: 1.3 }, 'Slowed + Reverb': { reverb: .6, bass: 4, pre: -4, speed: '0.75' }, 'Nightcore': { eq: [0, 0, 0, 0, 0, 1, 2, 3, 3, 2], pre: -2, speed: '1.25' }
+  };
+  let V = flat(), on = true, keepPitch = true, preset = 'Flat', n = null;
+  try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); if (d.V && Array.isArray(d.V.eq) && d.V.eq.length === 10) V = Object.assign(flat(), d.V); on = d.on !== false; keepPitch = d.keepPitch !== false; if (PRESETS[d.preset] || d.preset === 'Custom') preset = d.preset; } catch {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ V, on, keepPitch, preset })); } catch {} };
+
+  function impulse(c) {
+    const len = c.sampleRate * 2.6 | 0, buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    return buf;
+  }
+  /* source -> preamp -> EQ -> bass -> width -> echo -> reverb -> leveller -> 8D -> limiter */
+  function chain(c, src) {
+    const G = v => { const g = c.createGain(); g.gain.value = v === undefined ? 1 : v; return g; };
+    const filt = (type, f) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = 1.1; return b; };
+    const pre = G(), eq = HZ.map((f, i) => filt(i === 0 ? 'lowshelf' : i === 9 ? 'highshelf' : 'peaking', f)), bass = filt('lowshelf', 110);
+    let x = src; [pre, ...eq, bass].forEach(node => { x.connect(node); x = node; });
+    const st = G(); st.channelCount = 2; st.channelCountMode = 'explicit'; x.connect(st);
+    const sp = c.createChannelSplitter(2), mg = c.createChannelMerger(2), m = [G(), G(0), G(0), G()];
+    st.connect(sp); sp.connect(m[0], 0); sp.connect(m[1], 1); sp.connect(m[2], 0); sp.connect(m[3], 1);
+    m[0].connect(mg, 0, 0); m[1].connect(mg, 0, 0); m[2].connect(mg, 0, 1); m[3].connect(mg, 0, 1);
+    const sum = G(), delay = c.createDelay(1), fb = G(.38), echo = G(0), conv = c.createConvolver(), wet = G(0);
+    delay.delayTime.value = .28; conv.buffer = impulse(c);
+    mg.connect(sum); mg.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(echo); echo.connect(sum);
+    mg.connect(conv); conv.connect(wet); wet.connect(sum);
+    const level = c.createDynamicsCompressor(), pan = c.createStereoPanner(), lfo = c.createOscillator(), depth = G(0), lim = c.createDynamicsCompressor(), out = G();
+    lfo.frequency.value = .12; lfo.connect(depth); depth.connect(pan.pan); lfo.start();
+    lim.knee.value = 0; lim.attack.value = .002; lim.release.value = .1;
+    sum.connect(level); level.connect(pan); pan.connect(lim); lim.connect(out);
+    n = { c, pre, eq, bass, m, echo, wet, level, depth, lim }; apply();
+    return out;
+  }
+  function apply() {
+    if (!n || n.c.state === 'closed') return;
+    const v = on ? V : flat(), set = (p, val) => p.setTargetAtTime(val, n.c.currentTime, .03);
+    set(n.pre.gain, Math.pow(10, v.pre / 20)); n.eq.forEach((b, i) => set(b.gain, v.eq[i])); set(n.bass.gain, v.bass);
+    const a = (1 + v.width) / 2, b = (1 - v.width) / 2; [a, b, b, a].forEach((g, i) => set(n.m[i].gain, g));
+    set(n.echo.gain, v.echo * .7); set(n.wet.gain, v.reverb * .6); set(n.depth.gain, v.spin);
+    set(n.level.threshold, -36 * v.level); set(n.level.ratio, 1 + 7 * v.level);
+    set(n.lim.threshold, on ? -1.5 : 0); set(n.lim.ratio, on ? 20 : 1);
+  }
+
+  /* ---- controls ---- */
+  const inputs = {};
+  function range(min, max, step, label) { const i = document.createElement('input'); i.type = 'range'; i.min = min; i.max = max; i.step = step; i.setAttribute('aria-label', label); return i; }
+  HZ.forEach((f, i) => {
+    const l = document.createElement('label'), r = range(-12, 12, 1, f + ' hertz'), t = document.createElement('span');
+    t.textContent = f < 1000 ? f : f / 1000 + 'k'; l.append(r, t); $('fx-eq').appendChild(l); inputs['eq' + i] = r;
+    r.addEventListener('input', () => { V.eq[i] = +r.value; custom(); });
+  });
+  SLIDERS.forEach(([k, name, min, max, step]) => {
+    const row = document.createElement('div'), l = document.createElement('label'), r = range(min, max, step, name);
+    row.className = 'v8-row'; l.textContent = name; row.append(l, r); $('fx-sliders').appendChild(row); inputs[k] = r;
+    r.addEventListener('input', () => { V[k] = +r.value; custom(); });
+  });
+  [...Object.keys(PRESETS), 'Custom'].forEach(p => { const o = document.createElement('option'); o.textContent = p; $('fx-preset').appendChild(o); });
+  function paint() {
+    HZ.forEach((f, i) => { inputs['eq' + i].value = V.eq[i]; });
+    SLIDERS.forEach(([k]) => { inputs[k].value = V[k]; });
+    $('fx-preset').value = preset; $('fx-pitch').checked = !keepPitch;
+    $('fx-on').textContent = on ? 'Effects: On' : 'Effects: Off'; $('fx-on').classList.toggle('on', on);
+  }
+  function update() { keep(); paint(); apply(); }
+  function custom() { preset = 'Custom'; on = true; update(); }
+  function speed(value) { speedSelectEl.value = value; speedSelectEl.dispatchEvent(new Event('change')); }
+  function choose(name) {
+    const { speed: sp, ...p } = PRESETS[name] || {}, had = PRESETS[preset] && PRESETS[preset].speed;
+    V = Object.assign(flat(), p, { eq: [...(p.eq || flat().eq)] }); preset = name; on = true;
+    if (sp) { keepPitch = false; speed(sp); } else if (had) { keepPitch = true; speed('1'); }
+    update(); setStatus('Effect preset: ' + name);
+  }
+  $('fx-preset').addEventListener('change', e => { if (e.target.value !== 'Custom') choose(e.target.value); });
+  $('fx-on').addEventListener('click', () => { on = !on; update(); });
+  $('fx-reset').addEventListener('click', () => choose('Flat'));
+  $('fx-pitch').addEventListener('change', e => { keepPitch = !e.target.checked; keep(); speed(speedSelectEl.value); });
+  paint();
+  return { chain, choose, names: Object.keys(PRESETS), get keepPitch() { return keepPitch; } };
+})();
+
+/* ===================== v8 STUDIO ===================== */
+const V8 = (() => {
+  const KEY = 'yt_viz_v8';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let S = { end: 'one', auto: 0, sens: 1, flash: reduced ? 0 : .7, shake: reduced ? 0 : 1, hud: true, volume: 100 };
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const say = setStatus;
+  const yt = fn => player && typeof player[fn] === 'function';
+
+  /* ---- sources: local files and microphone ---- */
+  let audioEl = null, stream = null, queue = [], qi = 0, trackName = '';
+  function stopSources() {
+    if (audioEl || stream) mode = 'ambient';
+    if (audioEl) { audioEl.onended = null; audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    trackName = '';
+  }
+  function newGraph() {
+    if (audioCtx) { try { audioCtx.close(); } catch {} }
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .35;
+    dataArray = new Uint8Array(analyser.frequencyBinCount); timeDataArray = new Uint8Array(analyser.fftSize);
+    updateBinIndices(analyser.frequencyBinCount, audioCtx.sampleRate);
+    peakVolume = .2;
+  }
+  function playTrack(i) {
+    stopSources(); newGraph();
+    qi = (i + queue.length) % queue.length;
+    const f = queue[qi];
+    audioEl = new Audio(URL.createObjectURL(f)); audioEl.volume = S.volume / 100; audioEl.playbackRate = currentSpeed;
+    const src = audioCtx.createMediaElementSource(audioEl); FX.chain(audioCtx, src).connect(analyser); analyser.connect(audioCtx.destination);
+    audioEl.preservesPitch = FX.keepPitch;
+    audioEl.onended = () => playTrack(qi + 1);
+    trackName = f.name.replace(/\.[^.]+$/, ''); mode = 'real';
+    if (yt('pauseVideo')) { V9.hold(); player.pauseVideo(); }
+    placeholderEl.style.display = 'none';
+    audioEl.play().then(() => say('Playing ' + trackName, 3000)).catch(() => say('Press Space to start the track.', 4000));
+  }
+  function addFiles(list) {
+    const files = [...list].filter(f => /^(audio|video)\//.test(f.type) || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name));
+    if (!files.length) return say('That is not an audio file.');
+    queue = files; playTrack(0);
+  }
+  async function useMic() {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      stopSources(); newGraph(); stream = s; audioCtx.createMediaStreamSource(s).connect(analyser); mode = 'real';
+      say('Microphone live. Visuals follow the room.', 4000);
+    } catch { say('Microphone was blocked or not found.', 4000); }
+  }
+  async function useOtherTab() {
+    let s;
+    try {
+      s = await navigator.mediaDevices.getDisplayMedia({ video: true, selfBrowserSurface: 'exclude',
+        audio: { suppressLocalAudioPlayback: true, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch { return say('Tab sharing was cancelled or is not supported here.', 5000); }
+    const a = s.getAudioTracks()[0], v = s.getVideoTracks()[0];
+    // without a silenced source tab you would hear the sound twice, and a whole screen would feed back
+    if (!a || v.getSettings().displaySurface !== 'browser' || !a.getSettings().suppressLocalAudioPlayback) {
+      s.getTracks().forEach(t => t.stop());
+      return say('Pick a browser tab (not a screen or window) with audio sharing on, in Chrome or Edge.', 7000);
+    }
+    v.stop(); stopSources(); newGraph(); stream = s;
+    FX.chain(audioCtx, audioCtx.createMediaStreamSource(s)).connect(analyser); analyser.connect(audioCtx.destination); mode = 'real';
+    if (yt('pauseVideo')) { V9.hold(); player.pauseVideo(); }
+    a.addEventListener('ended', () => { if (stream === s) { mode = 'ambient'; say('Tab sharing ended.'); } });
+    say('Effects are now applied to the shared tab.', 5000);
+  }
+  $('v8-audio-file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  const drop = $('v8-drop'); let depth = 0;
+  const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  addEventListener('dragenter', e => { if (hasFiles(e)) { depth++; drop.classList.add('show'); } });
+  addEventListener('dragleave', e => { if (hasFiles(e) && --depth <= 0) { depth = 0; drop.classList.remove('show'); } });
+  addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; drop.classList.remove('show'); addFiles(e.dataTransfer.files); });
+  $('sim-btn').addEventListener('click', stopSources);
+
+  /* ---- player ---- */
+  function playPause() {
+    if (audioEl) return audioEl.paused ? audioEl.play() : audioEl.pause();
+    if (!yt('getPlayerState')) return say('Load a video or drop a song first.');
+    if (player.getPlayerState() === 1) { V9.hold(); player.pauseVideo(); } else player.playVideo();
+  }
+  const now = () => audioEl ? audioEl.currentTime : (yt('getCurrentTime') ? player.getCurrentTime() || 0 : 0);
+  const dur = () => audioEl ? audioEl.duration || 0 : (yt('getDuration') ? player.getDuration() || 0 : 0);
+  const seek = t => { if (audioEl) audioEl.currentTime = Math.max(0, t); else if (yt('seekTo')) player.seekTo(Math.max(0, t), true); };
+  function setVolume(v) {
+    S.volume = Math.max(0, Math.min(100, Math.round(v))); keep(); $('v8-volume').value = S.volume;
+    if (audioEl) audioEl.volume = S.volume / 100;
+    if (yt('setVolume')) player.setVolume(S.volume);
+  }
+  function mute() {
+    if (audioEl) { audioEl.muted = !audioEl.muted; return say(audioEl.muted ? 'Muted' : 'Sound on'); }
+    if (!yt('isMuted')) return;
+    const m = player.isMuted(); m ? player.unMute() : player.mute(); say(m ? 'Sound on' : 'Muted');
+  }
+  function playId(id) { stopSources(); inputEl.value = 'https://youtu.be/' + id; loadVideoFromInput(); }
+  function step(d, random) {
+    if (audioEl) return playTrack(random ? Math.random() * queue.length | 0 : qi + d);
+    const f = Store.data.favorites; if (!f.length) return say('Add some favorites first.');
+    let i = f.findIndex(x => x.id === currentVideoId);
+    if (random && f.length > 1) { let j; do j = Math.random() * f.length | 0; while (j === i); i = j; }
+    else i = i < 0 ? 0 : (i + d + f.length) % f.length;
+    playId(f[i].id);
+  }
+  function ended(target) {
+    if (S.end !== 'one' && Store.data.favorites.length) return step(1, S.end === 'shuffle');
+    target.seekTo(0, true); target.playVideo(); V9.looped();
+  }
+
+  /* ---- A-B loop, bookmarks, resume ---- */
+  let A = null, B = null, seenId = null, resumeOffer = 0, lastSave = 0;
+  const readObj = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } };
+  const POS = 'yt_viz_positions';
+  const mediaKey = () => audioEl ? 'file:' + trackName : currentVideoId;
+  function setPoint(which) {
+    if (!dur()) return say('Play something first.');
+    if (which === 'a') { A = now(); if (B !== null && B <= A) B = null; say('Loop start ' + formatTime(A)); }
+    else { if (A === null || now() <= A + 1) return say('Set A first, then B at a later point.'); B = now(); say(`Looping ${formatTime(A)} – ${formatTime(B)}`); }
+  }
+  function clearAB() { A = B = null; say('Loop cleared.'); }
+  function bookmark() {
+    const k = mediaKey(); if (!k || !dur()) return say('Play something first.');
+    const list = Store.data.marks[k] || (Store.data.marks[k] = []);
+    const t = Math.floor(now()); if (!list.includes(t)) list.push(t); list.sort((a, b) => a - b);
+    Store.save(); renderMarks(); say('Bookmarked ' + formatTime(t));
+  }
+  function renderMarks() {
+    const box = $('v8-marks'); box.textContent = '';
+    const k = mediaKey(), list = (k && Store.data.marks[k]) || [];
+    list.forEach(t => box.appendChild(row('🔖 ' + formatTime(t), () => seek(t), [['✕', () => { list.splice(list.indexOf(t), 1); if (!list.length) delete Store.data.marks[k]; Store.save(); renderMarks(); }]])));
+  }
+  function resume() { if (!resumeOffer) return say('Nothing to resume.'); seek(resumeOffer); say('Resumed at ' + formatTime(resumeOffer)); resumeOffer = 0; }
+
+  /* ---- sleep timer, auto-DJ, wake lock ---- */
+  let sleepAt = 0, autoAt = 0, wake = null;
+  function setSleep(min) { sleepAt = min ? Date.now() + min * 60000 : 0; setVolume(S.volume); $('v8-sleep').value = String(min); say(min ? `Sleep timer: ${min} minutes.` : 'Sleep timer off.'); }
+  function shuffleLook() {
+    const styles = [...vizStyleSelectEl.options].map(o => o.value).filter(v => v !== vizStyle);
+    setStyle(styles[Math.random() * styles.length | 0]);
+    const usable = THEMES.map((t, i) => i).filter(i => !THEMES[i].isBlack && THEMES[i] !== currentTheme);
+    setTheme(usable[Math.random() * usable.length | 0]);
+  }
+  function setStyle(v) { vizStyle = v; vizStyleSelectEl.value = v; particles.length = 0; savePrefs(); }
+  function setTheme(i) { currentTheme = THEMES[i]; themeSelectEl.value = i; paint(); savePrefs(); }
+  function paint() {
+    const t = currentTheme;
+    const c = t.isMonochrome ? '#cbd5e1' : `hsl(${t.hueBase},${t.sat}%,58%)`;
+    document.documentElement.style.setProperty('--accent', c);
+    document.documentElement.style.setProperty('--panel-border', t.isMonochrome ? 'rgba(203,213,225,.3)' : `hsla(${t.hueBase},${t.sat}%,60%,.38)`);
+  }
+  async function toggleWake() {
+    try {
+      if (wake) { const w = wake; wake = null; await w.release(); say('Screen can sleep again.'); }
+      else { wake = await navigator.wakeLock.request('screen'); say('Screen will stay awake while this tab is visible.'); }
+    } catch { wake = null; say('Keep-awake is not available here.'); }
+    document.querySelector('[data-act=wake]').classList.toggle('on', !!wake);
+  }
+  document.addEventListener('visibilitychange', async () => { if (wake && !document.hidden) { try { wake = await navigator.wakeLock.request('screen'); } catch {} } });
+  function snapshotPNG() {
+    const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+    const g = c.getContext('2d'); g.fillStyle = '#02060f'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'dart_viz_snapshot.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); say('Snapshot saved.'); });
+  }
+  function zen() { closeAll(); const on = document.body.classList.toggle('v8-zen'); if (on && document.activeElement) document.activeElement.blur(); say('Zen mode. Press Z or Esc to return.'); }
+
+  /* ---- tempo estimate from kicks ---- */
+  let kicks = [], wasKick = false, bpm = 0;
+  function beat(k) {
+    const hit = k > .9;
+    if (hit && !wasKick && mode === 'real') {
+      const t = performance.now(), gap = t - (kicks[kicks.length - 1] || 0);
+      if (gap > 280) { if (gap > 2000) kicks = []; kicks.push(t); if (kicks.length > 16) kicks.shift(); }
+      if (kicks.length > 5) {
+        const d = kicks.slice(1).map((x, i) => x - kicks[i]).sort((a, b) => a - b);
+        let v = 60000 / d[d.length >> 1]; while (v < 80) v *= 2; while (v > 180) v /= 2; bpm = Math.round(v);
+      }
+    }
+    wasKick = hit;
+  }
+
+  setInterval(() => {
+    const k = mediaKey(), t = now(), d = dur();
+    if (k !== seenId) {
+      seenId = k; A = B = null; bpm = 0; kicks = []; resumeOffer = 0; renderMarks();
+      const p = k && !audioEl && readObj(POS)[k];
+      if (p > 30) { resumeOffer = p; say(`You stopped at ${formatTime(p)} last time. Press R to resume.`, 8000); }
+    }
+    if (B !== null && t >= B) seek(A);
+    // only long videos remember their position; skip while a resume offer is waiting
+    if (!audioEl && k && d > 300 && Date.now() - lastSave > 5000 && t > 30 && (!resumeOffer || t > resumeOffer)) {
+      lastSave = Date.now(); resumeOffer = 0;
+      const all = readObj(POS); delete all[k]; if (t < d - 30) all[k] = Math.floor(t);
+      const keys = Object.keys(all); if (keys.length > 100) delete all[keys[0]];
+      try { localStorage.setItem(POS, JSON.stringify(all)); } catch {}
+    }
+    let left = '';
+    if (sleepAt) {
+      const ms = sleepAt - Date.now();
+      if (ms <= 0) { sleepAt = 0; $('v8-sleep').value = '0'; if (audioEl) audioEl.pause(); else if (yt('pauseVideo')) { V9.hold(); player.pauseVideo(); } setVolume(S.volume); say('Sleep timer finished. Paused.', 8000); }
+      else {
+        if (ms < 30000) { const v = S.volume * ms / 30000; if (audioEl) audioEl.volume = v / 100; else if (yt('setVolume')) player.setVolume(v); }
+        left = 'SLEEP ' + formatTime(ms / 1000);
+      }
+    }
+    if (S.auto && Date.now() > autoAt) { if (autoAt) shuffleLook(); autoAt = Date.now() + S.auto * 1000; }
+    const hud = $('v8-hud'); hud.textContent = '';
+    if (S.hud && !$('intro-screen').offsetParent && $('intro-screen').style.display === 'none') {
+      const clock = document.createElement('b'); clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); hud.appendChild(clock);
+      [mode === 'real' && bpm ? '≈ ' + bpm + ' BPM' : '', A !== null ? 'LOOP ' + formatTime(A) + ' – ' + (B === null ? '…' : formatTime(B)) : '', left]
+        .filter(Boolean).forEach(x => { const e = document.createElement('div'); e.textContent = shorten(x, 42); hud.appendChild(e); });
+    }
+    // keep the scrubber working for local files
+    if (audioEl && d > 0 && !isUserScrubbing) { timeSlider.max = d; timeSlider.value = t; currTimeDisplay.textContent = formatTime(t); totalTimeDisplay.textContent = formatTime(d); }
+  }, 250);
+  timeSlider.addEventListener('change', () => { if (audioEl) { audioEl.currentTime = parseFloat(timeSlider.value); isUserScrubbing = false; } });
+  speedSelectEl.addEventListener('change', () => { if (audioEl) { audioEl.preservesPitch = FX.keepPitch; audioEl.playbackRate = currentSpeed; } });
+
+  /* ---- panels ---- */
+  function row(label, onMain, extras) {
+    const d = document.createElement('div'); d.className = 'v8-item';
+    [[label, onMain], ...(extras || [])].forEach(([text, fn]) => { const b = document.createElement('button'); b.textContent = text; b.title = text; b.addEventListener('click', fn); d.appendChild(b); });
+    return d;
+  }
+  const layers = [...document.querySelectorAll('.v8-layer')];
+  const openLayer = () => layers.find(l => l.classList.contains('show'));
+  function closeAll() { layers.forEach(l => l.classList.remove('show')); if (document.activeElement && document.activeElement.closest('.v8-layer')) document.activeElement.blur(); }
+  function open(id) {
+    const was = $(id).classList.contains('show'); closeAll(); if (was) return;
+    document.body.classList.remove('v8-zen'); $(id).classList.add('show');
+    if (id === 'v8-library') { renderLibrary(); $('v8-search').focus(); }
+    else if (id === 'v8-palette') { $('v8-q').value = ''; renderPalette(); $('v8-q').focus(); }
+    else { if (id === 'v8-studio') renderMarks(); if (id === 'v10-fx') $('fx-status').textContent = V8.file() ? '● Effects are live on your audio file' : 'Play an audio file or share another tab to hear effects'; $(id).querySelector('[data-close]').focus(); }
+  }
+  layers.forEach(l => l.addEventListener('dblclick', e => e.stopPropagation()));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+
+  let libTab = 'favorites';
+  function renderLibrary() {
+    const box = $('v8-libitems'), q = $('v8-search').value.toLowerCase(); box.textContent = '';
+    const list = Store.data[libTab];
+    const shown = list.filter(v => v.title.toLowerCase().includes(q));
+    shown.forEach(v => {
+      const extras = libTab === 'favorites' ? [
+        ['↑', () => { const i = list.indexOf(v); if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; changed(); } }],
+        ['✎', () => { const n = prompt('New name for this video:', v.title); if (n && n.trim()) { v.title = n.trim().slice(0, 200); changed(); } }],
+        ['✕', () => { if (confirm('Remove "' + v.title + '" from Favorites?')) { list.splice(list.indexOf(v), 1); changed(); } }]] : [];
+      box.appendChild(row(v.title, () => { closeAll(); playId(v.id); }, extras));
+    });
+    if (!shown.length) { const p = document.createElement('p'); p.className = 'v8-note'; p.textContent = q ? 'No match.' : 'Nothing here yet.'; box.appendChild(p); }
+  }
+  function changed() { Store.save(); renderFavorites(); renderLibrary(); }
+  $('v8-search').addEventListener('input', renderLibrary);
+  [['v8-tab-fav', 'favorites'], ['v8-tab-his', 'history']].forEach(([id, tab]) => $(id).addEventListener('click', () => { libTab = tab; $('v8-tab-fav').classList.toggle('on', tab === 'favorites'); $('v8-tab-his').classList.toggle('on', tab === 'history'); renderLibrary(); }));
+
+  const ACT = {
+    file: () => $('v8-audio-file').click(), othertab: useOtherTab, mic: useMic, tab: () => enableRealAudio(), ambient: () => $('sim-btn').click(),
+    play: playPause, mute, next: () => step(1), prev: () => step(-1),
+    a: () => setPoint('a'), b: () => setPoint('b'), clearab: clearAB, mark: bookmark,
+    hud: () => { S.hud = !S.hud; keep(); }, zen, wake: toggleWake, shot: snapshotPNG
+  };
+  document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => ACT[b.dataset.act]()));
+
+  function commands() {
+    const c = [
+      ['Play / pause', playPause], ['Next favorite', () => step(1)], ['Previous favorite', () => step(-1)], ['Play a random favorite', () => step(1, true)], ['Mute / unmute', mute],
+      ['Play audio files from this device', ACT.file], ['Use microphone', useMic], ['Share tab audio', ACT.tab], ['Ambient mode', ACT.ambient],
+      ['Bookmark this moment', bookmark], ['Clear A-B loop', clearAB], ['Resume where I left off', resume], ['Surprise me: random look', shuffleLook],
+      ['Open audio effects', () => open('v10-fx')], ['Open Studio', () => open('v8-studio')], ['Open Library', () => open('v8-library')], ['Help and shortcuts', () => open('v8-help')],
+      ['Zen mode', zen], ['Fullscreen', toggleFullscreen], ['Save snapshot', snapshotPNG], ['Sleep in 30 minutes', () => setSleep(30)], ['Sleep timer off', () => setSleep(0)]
+    ];
+    [...vizStyleSelectEl.options].forEach(o => c.push(['Style: ' + o.textContent, () => setStyle(o.value)]));
+    THEMES.forEach((t, i) => c.push(['Theme: ' + t.name, () => setTheme(i)]));
+    FX.names.forEach(n => c.push(['Effect: ' + n, () => FX.choose(n)]));
+    Store.data.favorites.forEach(v => c.push(['▶ ' + v.title, () => playId(v.id)]));
+    return c;
+  }
+  let results = [], sel = 0;
+  function renderPalette() {
+    const words = $('v8-q').value.toLowerCase().split(/\s+/).filter(Boolean);
+    results = commands().filter(([n]) => words.every(w => n.toLowerCase().includes(w))).slice(0, 40); sel = 0;
+    const box = $('v8-results'); box.textContent = '';
+    results.forEach(([n], i) => box.appendChild(row(n, () => run(i))));
+    mark();
+  }
+  const mark = () => [...$('v8-results').children].forEach((d, i) => { d.firstChild.classList.toggle('on', i === sel); if (i === sel) d.scrollIntoView({ block: 'nearest' }); });
+  function run(i) { const r = results[i]; if (!r) return; closeAll(); r[1](); }
+  $('v8-q').addEventListener('input', renderPalette);
+  $('v8-q').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (results.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length; mark(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+  });
+
+  /* ---- keyboard (capture phase, so Esc closes our panels before the old handlers see it) ---- */
+  addEventListener('keydown', e => {
+    if ($('intro-screen').style.display !== 'none' || $('folder-report').classList.contains('show')) return;
+    const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    const eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { eat(); return open('v8-palette'); }
+    if (e.key === 'Escape') { if (openLayer()) { eat(); closeAll(); } else if (document.body.classList.contains('v8-zen')) { eat(); document.body.classList.remove('v8-zen'); } return; }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (openLayer()) { if ((k === 'e' && $('v10-fx').classList.contains('show')) || (k === 's' && $('v8-studio').classList.contains('show')) || (k === 'l' && $('v8-library').classList.contains('show'))) { eat(); closeAll(); } else if ('hfvc+-=_'.includes(k)) e.stopImmediatePropagation(); return; }
+    if ((k === ' ' || k.startsWith('Arrow')) && document.activeElement.tagName === 'BUTTON') return;
+    const map = {
+      '/': () => open('v8-palette'), '?': () => open('v8-help'), e: () => open('v10-fx'), s: () => open('v8-studio'), l: () => open('v8-library'), z: zen,
+      ' ': playPause, m: mute, n: () => step(1), p: () => step(-1), b: bookmark, r: resume, '[': () => setPoint('a'), ']': () => setPoint('b'),
+      ArrowLeft: () => seek(now() - 5), ArrowRight: () => seek(now() + 5),
+      ArrowUp: () => { setVolume(S.volume + 5); say('Volume ' + S.volume + '%'); }, ArrowDown: () => { setVolume(S.volume - 5); say('Volume ' + S.volume + '%'); }
+    };
+    if (map[k]) { eat(); map[k](); }
+  }, true);
+
+  /* ---- settings controls ---- */
+  const bind = (id, key, after) => { const el = $(id); el.value = String(S[key]); el.addEventListener('input', () => { S[key] = isNaN(+el.value) ? el.value : +el.value; keep(); if (after) after(); }); };
+  bind('v8-end', 'end'); bind('v8-auto', 'auto', () => { autoAt = 0; }); bind('v8-sens', 'sens'); bind('v8-flash', 'flash'); bind('v8-shake', 'shake');
+  $('v8-volume').value = S.volume; $('v8-volume').addEventListener('input', e => setVolume(+e.target.value));
+  $('v8-sleep').addEventListener('change', e => setSleep(+e.target.value));
+  [['v10-open-fx', 'v10-fx'], ['v8-open-studio', 'v8-studio'], ['v8-open-library', 'v8-library'], ['v8-open-search', 'v8-palette'], ['v8-open-help', 'v8-help']].forEach(([b, l]) => $(b).addEventListener('click', () => open(l)));
+  themeSelectEl.addEventListener('change', paint); paint();
+
+  return { S, beat, ended, stopSources, looping: () => B !== null, file: () => audioEl ? trackName : '', onReady: p => p.setVolume(S.volume) };
+})();
+
+/* ---- four new visual styles ---- */
+const hueCol = (th, f, l, a) => th.isBlack ? `rgba(100,116,139,${a})` : th.isMonochrome ? `hsla(0,0%,${l + 15}%,${a})` : `hsla(${(th.hueBase + f * th.hueRange * 2 + 360) % 360},${th.sat}%,${l}%,${a})`;
+const stars = Array.from({ length: 320 }, () => ({ a: Math.random() * 6.2832, r: Math.sqrt(Math.random()), z: Math.random(), arm: Math.random() * 3 | 0 }));
+function drawGalaxy(v, p, th) {
+  ctx.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .48;
+  for (const s of stars) {
+    const e = v[Math.min(HALF_BARS - 1, s.r * HALF_BARS | 0)];
+    const a = s.arm * 2.094 + s.r * 4.5 + (s.a - 3.14) * .12 + wobbleTime * .18 * (1.3 - s.r);
+    const r = s.r * R * (1 + e * .28 + p * .08);
+    ctx.fillStyle = hueCol(th, s.r, 62 + e * 30, .35 + e * .65);
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .55, 1.3 + s.z * 2.2 + e * 3.5, 0, 6.2832); ctx.fill();
+  }
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * (.22 + p * .12));
+  g.addColorStop(0, hueCol(th, 0, 85, .9)); g.addColorStop(1, hueCol(th, .5, 50, 0));
+  ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+}
+let warp = 0;
+function drawTunnel(v, p, th) {
+  ctx.clearRect(0, 0, W, H); warp += .006 + p * .025;
+  const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) * .55, SIDES = 48;
+  for (let n = 0; n < 14; n++) {
+    const z = ((n / 14 + warp) % 1), base = R * z * z, band = (n * 3) % (HALF_BARS - 4);
+    ctx.beginPath();
+    for (let i = 0; i <= SIDES; i++) {
+      const j = i % SIDES, m = j < SIDES / 2 ? j : SIDES - 1 - j, e = v[(m + band) % HALF_BARS];
+      const a = j / SIDES * 6.2832 + warp * 1.5 + n * .09, r = base * (1 + e * .35);
+      i ? ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r) : ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    ctx.lineWidth = 1 + z * 4; ctx.strokeStyle = hueCol(th, z, 58 + p * 20, Math.min(1, z * 1.6)); ctx.stroke();
+  }
+}
+const land = []; let landTick = 0;
+function drawTerrain(v, p, th) {
+  ctx.clearRect(0, 0, W, H);
+  if (++landTick % 3 === 0 || !land.length) { land.unshift(Float32Array.from(v)); if (land.length > 24) land.pop(); }
+  for (let r = land.length - 1; r >= 0; r--) {
+    const d = r / 24, y = H * .92 - d * H * .5, w = W * (1 - d * .6), x0 = (W - w) / 2, n = HALF_BARS * 2;
+    ctx.beginPath(); ctx.moveTo(x0, y);
+    for (let i = 0; i < n; i++) { const e = land[r][i < HALF_BARS ? HALF_BARS - 1 - i : i - HALF_BARS]; ctx.lineTo(x0 + i / (n - 1) * w, y - e * H * .3 * (1 - d * .6)); }
+    ctx.lineTo(x0 + w, y);
+    ctx.fillStyle = `rgba(2,6,15,${.82 - d * .5})`; ctx.fill();
+    ctx.lineWidth = r ? 1.5 : 3; ctx.strokeStyle = hueCol(th, d, 62 + p * 18, 1 - d * .8); ctx.stroke();
+  }
+}
+let drops = [];
+function drawMatrix(v, p, th) {
+  ctx.clearRect(0, 0, W, H); const size = 16, cols = Math.ceil(W / size);
+  if (drops.length !== cols) drops = Array.from({ length: cols }, () => Math.random() * H);
+  ctx.font = '14px ui-monospace, monospace';
+  for (let c = 0; c < cols; c++) {
+    const m = Math.abs(c - cols / 2) / (cols / 2), e = v[Math.min(HALF_BARS - 1, m * HALF_BARS | 0)];
+    drops[c] += 2 + e * 9 + p * 4; if (drops[c] > H + 200) drops[c] = -Math.random() * 200;
+    const len = 4 + e * 18 | 0;
+    for (let k = 0; k < len; k++) {
+      ctx.fillStyle = hueCol(th, m, k ? 55 : 92, 1 - k / len);
+      ctx.fillText(String.fromCharCode(0x30A0 + ((c * 7 + k * 13 + (drops[c] / 40 | 0)) % 96)), c * size, drops[c] - k * size);
+    }
+  }
+}
+
+/* ===================== v9: ALWAYS LOOP + CREDIT BAR ===================== */
+const V9 = (() => {
+  let loops = 0, held = false, key = null, pausedTicks = 0, endTicks = 0, lastDur = 0, stable = 0, lastSeek = 0, closeTimer = null;
+  const card = $('credit'), loopBtn = $('v9-loop'), endSel = $('v8-end');
+  const LABEL = { one: '🔁 Loop: On', next: '⏭ Loop: Favorites', shuffle: '🔀 Loop: Shuffle' };
+  const paintLoop = () => { loopBtn.textContent = LABEL[V8.S.end] || LABEL.one; };
+  loopBtn.addEventListener('click', () => {
+    const order = ['one', 'next', 'shuffle'];
+    endSel.value = order[(order.indexOf(V8.S.end) + 1) % 3]; endSel.dispatchEvent(new Event('input')); paintLoop();
+    setStatus(V8.S.end === 'one' ? 'This video will repeat forever.' : V8.S.end === 'next' ? 'Favorites play in order, on repeat.' : 'Favorites shuffle forever.', 3500);
+  });
+  endSel.addEventListener('input', paintLoop); paintLoop();
+
+  function open(ms = 8000) {
+    card.classList.add('open'); clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => { if (!card.matches(':hover, :focus-within')) card.classList.remove('open'); else open(3000); }, ms);
+  }
+  $('credit-thumb').addEventListener('click', () => card.classList.contains('open') ? card.classList.remove('open') : open());
+  card.addEventListener('pointerenter', () => open());
+  card.addEventListener('dblclick', e => e.stopPropagation());
+
+  const safe = u => typeof u === 'string' && /^https:\/\/(www\.)?youtube\.com\//.test(u) ? u : '';
+  function fill(title, author, authorUrl, videoUrl, thumb) {
+    $('credit-title').textContent = title; $('credit-title').title = title;
+    const a = $('credit-author'), o = $('credit-orig');
+    a.textContent = author; authorUrl ? a.href = authorUrl : a.removeAttribute('href');
+    videoUrl ? o.href = videoUrl : o.removeAttribute('href'); o.style.display = videoUrl ? '' : 'none';
+    $('credit-thumb').style.backgroundImage = thumb ? `url("${thumb}")` : '';
+    $('credit-thumb').textContent = thumb ? '' : '🎵';
+  }
+  async function show(id, file) {
+    card.classList.add('show'); document.body.classList.add('has-credit');
+    if (file) { fill(file, 'Your audio file', '', '', ''); return open(); }
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    fill('Loading…', 'YouTube', '', url, `https://img.youtube.com/vi/${id}/mqdefault.jpg`); open();
+    let d = {};
+    try { d = await (await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url))).json(); } catch {}
+    if (key !== id) return;
+    let p = {}; try { p = player.getVideoData() || {}; } catch {}
+    if (p.video_id && p.video_id !== id) p = {};
+    fill(d.title || p.title || 'YouTube video', d.author_name || p.author || 'Unknown channel', safe(d.author_url), url, `https://img.youtube.com/vi/${id}/mqdefault.jpg`);
+    open();
+  }
+  function looped() { loops++; $('credit-loop').textContent = '↻ ' + loops; open(4000); }
+
+  setInterval(() => {
+    const file = V8.file(), k = file ? 'file:' + file : currentVideoId;
+    if (k !== key) { key = k; loops = 0; held = false; endTicks = pausedTicks = stable = 0; $('credit-loop').textContent = ''; if (k) show(currentVideoId, file); }
+    if (file || !k || !player || typeof player.getPlayerState !== 'function') return;
+    try {
+      const st = player.getPlayerState(), t = player.getCurrentTime(), d = player.getDuration();
+      stable = d > 0 && Math.abs(d - lastDur) < .5 ? stable + 1 : 0; lastDur = d;   // live streams keep growing, so never "stable"
+      if (st === 1) held = false;
+      // restart just before the end so the end screen never appears
+      if (st === 1 && V8.S.end === 'one' && !V8.looping() && stable > 8 && d > 5 && d - t < .7 && !(player.getVideoData() || {}).isLive && Date.now() - lastSeek > 3000) { lastSeek = Date.now(); player.seekTo(0, true); looped(); }
+      // safety net if the "ended" event was missed
+      endTicks = st === 0 ? endTicks + 1 : 0;
+      if (endTicks > 6) { endTicks = 0; V8.ended(player); }
+      // resume pauses that the viewer did not make (pointer and focus are away from the player)
+      const touching = playerHovered || document.activeElement?.matches('#video-stage iframe');
+      if (st === 2 && touching) held = true;
+      pausedTicks = st === 2 && !held ? pausedTicks + 1 : 0;
+      if (pausedTicks > 8) { pausedTicks = 0; player.playVideo(); }
+    } catch {}
+  }, 250);
+  return { looped, hold: () => { held = true; } };
+})();
+
 Intro.start(storeReady);
 loop();
 })();
