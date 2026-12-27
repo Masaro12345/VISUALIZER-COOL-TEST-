@@ -477,6 +477,12 @@
   #credit { transition: opacity .45s, visibility .45s, transform .55s cubic-bezier(.16,1,.3,1), left .7s cubic-bezier(.16,1,.3,1); }
   body.logo-gone #credit { left: 20px; max-width: min(440px, calc(100vw - 230px)); }
   @media (max-width: 760px) { body.logo-gone #credit { left: 10px; max-width: calc(100vw - 122px); } }
+  /* ===== v14 HEADBOP BUDDY ===== */
+  #buddy { position: fixed; z-index: 6; left: 50%; bottom: 40px; width: clamp(96px, 22vmin, 210px); aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 8px 24px rgba(0,0,0,.55)); transition: bottom .4s ease; }
+  #buddy svg { width: 100%; height: 100%; display: block; }
+  body.player-controls-visible #buddy { bottom: calc(min(190px, 42dvh) + 10px); }
+  body.buddy-center #buddy { bottom: calc(50% - clamp(96px, 22vmin, 210px) / 2); }
+  body.buddy-off #buddy { display: none; }
 </style>
 </head>
 <body>
@@ -541,6 +547,20 @@
 <div id="snare-flash"></div>
 
 <div id="preview-card"><img id="preview-img" src="" alt="Thumbnail"><div id="preview-title" class="title">Loading…</div></div>
+<div id="buddy" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs><clipPath id="buddy-clip"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+    <circle cx="100" cy="100" r="96" fill="#aeb4bd"/>
+    <g clip-path="url(#buddy-clip)" fill="#fff">
+      <path id="buddy-body" d="M30 200C30 148 62 128 100 128S170 148 170 200Z"/>
+      <g id="buddy-head"><circle cx="100" cy="80" r="42"/>
+        <g id="eyes-closed" fill="none" stroke="#4b5563" stroke-width="4.5" stroke-linecap="round"><path d="M77 81Q85 89 93 81M107 81Q115 89 123 81"/></g>
+        <g id="eyes-neutral" fill="#4b5563"><circle cx="85" cy="82" r="5.5"/><circle cx="115" cy="82" r="5.5"/></g>
+        <g id="eyes-happy" fill="none" stroke="#4b5563" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M77 86Q85 72 93 86M107 86Q115 72 123 86"/></g>
+      </g>
+    </g>
+  </svg>
+</div>
 <div id="viz-wrap"><canvas id="viz-canvas"></canvas></div>
 <button id="toggle-panel" aria-controls="panel" aria-expanded="true" aria-label="Toggle Control Panel" title="Hide/show controls (H)">⋮</button>
 
@@ -598,7 +618,7 @@
     <input id="time-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
     <span id="total-time-display" class="scrubber-time">00:00</span>
   </div>
-  <div id="build-tag">BUILD v13 · FULLSCREEN VISUALS · 2026-12-27</div>
+  <div id="build-tag">BUILD v15 · HEADBOP MOODS · 2026-12-27</div>
 </div>
 
 <div id="status">Ambient mode running. Real mode requires sharing audio.</div>
@@ -624,7 +644,7 @@
   <div class="v8-row"><label for="v8-sens">Sensitivity</label><input type="range" id="v8-sens" min="0.5" max="2" step="0.05"></div>
   <div class="v8-row"><label for="v8-flash">Beat flash</label><input type="range" id="v8-flash" min="0" max="1" step="0.05"></div>
   <div class="v8-row"><label for="v8-shake">Beat zoom</label><input type="range" id="v8-shake" min="0" max="2" step="0.1"></div>
-  <div class="v8-grid"><button data-act="hud">📟 Info display</button><button data-act="zen">🧘 Zen mode (Z)</button><button data-act="wake">☕ Keep screen awake</button><button data-act="shot">📸 Save snapshot</button></div>
+  <div class="v8-grid"><button data-act="hud">📟 Info display</button><button data-act="zen">🧘 Zen mode (Z)</button><button data-act="wake">☕ Keep screen awake</button><button data-act="buddy">🙂 Headbop buddy</button><button data-act="shot">📸 Save snapshot</button></div>
   <p class="v8-note">Bookmarks are included in your backup files. Snapshot saves the visualizer only, because browsers do not allow copying the YouTube picture.</p>
 </aside>
 
@@ -977,7 +997,7 @@ favBtn.addEventListener('click', () => {
 /* FIX: no confirm() before the picker (it consumed the click's user-activation, so Chrome refused the picker).
    If a reconnect fails, the next click goes straight to choosing a new folder instead of looping on reconnect.
    Real error reasons are shown in the status bar. */
-const BUILD = 'v13';
+const BUILD = 'v15';
 let fsRetry = false;   // a folder action failed while in fullscreen: leave fullscreen first next time
 folderBtn.addEventListener('click', async () => {
   console.log('[DART VIZ ' + BUILD + '] folder click', { hasHandle: Store.hasHandle, linked: Store.linked, embedded: embeddedFrame, secure: window.isSecureContext, api: Store.supported });
@@ -1439,6 +1459,7 @@ function render(values, kick) {
     values = gainBuf; kick *= vizGain; vizWrap.style.opacity = String(vizGain);
   } else if (vizWrap.style.opacity) vizWrap.style.opacity = '';
   V8.beat(kick);
+  Buddy.move(values, kick);
   if (V8.S.sens !== 1) { for (let i = 0; i < HALF_BARS; i++) gainBuf[i] = Math.min(1, values[i] * V8.S.sens); values = gainBuf; }
   if (vizStyle === 'wave') drawWave(kick, currentTheme);
   else if (vizStyle === 'sea_wave') drawSeaWave(values, kick, currentTheme);
@@ -2001,7 +2022,7 @@ const V8 = (() => {
       if (gap > 280) { if (gap > 2000) kicks = []; kicks.push(t); if (kicks.length > 16) kicks.shift(); }
       if (kicks.length > 5) {
         const d = kicks.slice(1).map((x, i) => x - kicks[i]).sort((a, b) => a - b);
-        let v = 60000 / d[d.length >> 1]; while (v < 80) v *= 2; while (v > 180) v /= 2; bpm = Math.round(v);
+        let v = 60000 / d[d.length >> 1]; while (v < 60) v *= 2; while (v > 180) v /= 2; bpm = Math.round(v);
       }
     }
     wasKick = hit;
@@ -2084,7 +2105,7 @@ const V8 = (() => {
     file: () => $('v8-audio-file').click(), othertab: useOtherTab, mic: useMic, tab: () => enableRealAudio(), ambient: () => $('sim-btn').click(),
     play: playPause, mute, next: () => step(1), prev: () => step(-1),
     a: () => setPoint('a'), b: () => setPoint('b'), clearab: clearAB, mark: bookmark,
-    hud: () => { S.hud = !S.hud; keep(); }, zen, wake: toggleWake, shot: snapshotPNG
+    hud: () => { S.hud = !S.hud; keep(); }, buddy: () => Buddy.toggle(), zen, wake: toggleWake, shot: snapshotPNG
   };
   document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => ACT[b.dataset.act]()));
 
@@ -2094,7 +2115,7 @@ const V8 = (() => {
       ['Play audio files from this device', ACT.file], ['Use microphone', useMic], ['Share tab audio', ACT.tab], ['Ambient mode', ACT.ambient],
       ['Bookmark this moment', bookmark], ['Clear A-B loop', clearAB], ['Resume where I left off', resume], ['Surprise me: random look', shuffleLook],
       ['Open audio effects', () => open('v10-fx')], ['Open Studio', () => open('v8-studio')], ['Open Library', () => open('v8-library')], ['Help and shortcuts', () => open('v8-help')],
-      ['Zen mode', zen], ['Fullscreen', toggleFullscreen], ['Save snapshot', snapshotPNG], ['Sleep in 30 minutes', () => setSleep(30)], ['Sleep timer off', () => setSleep(0)]
+      ['Zen mode', zen], ['Show / hide headbop buddy', () => Buddy.toggle()], ['Fullscreen', toggleFullscreen], ['Save snapshot', snapshotPNG], ['Sleep in 30 minutes', () => setSleep(30)], ['Sleep timer off', () => setSleep(0)]
     ];
     [...vizStyleSelectEl.options].forEach(o => c.push(['Style: ' + o.textContent, () => setStyle(o.value)]));
     THEMES.forEach((t, i) => c.push(['Theme: ' + t.name, () => setTheme(i)]));
@@ -2146,7 +2167,46 @@ const V8 = (() => {
   [['v10-open-fx', 'v10-fx'], ['v8-open-studio', 'v8-studio'], ['v8-open-library', 'v8-library'], ['v8-open-search', 'v8-palette'], ['v8-open-help', 'v8-help']].forEach(([b, l]) => $(b).addEventListener('click', () => open(l)));
   themeSelectEl.addEventListener('change', paint); paint();
 
-  return { S, beat, ended, stopSources, looping: () => B !== null, file: () => audioEl ? trackName : '', onReady: p => p.setVolume(S.volume) };
+  return { S, beat, bpm: () => mode === 'real' ? bpm : 0, ended, stopSources, looping: () => B !== null, file: () => audioEl ? trackName : '', onReady: p => p.setVolume(S.volume) };
+})();
+
+/* ---- v14: headbop buddy ---- */
+const Buddy = (() => {
+  const head = $('buddy-head'), body = $('buddy-body');
+  let mood = '', moodAt = 0, level = 0, shown = true, beats = 0, power = 0, dip = 0, last = performance.now(), was = false;
+  try { shown = localStorage.getItem('yt_viz_buddy') !== '0'; } catch {}
+  const apply = () => document.body.classList.toggle('buddy-off', !shown);
+  apply();
+  function face(name) {
+    if (name === mood) return;
+    mood = name; moodAt = performance.now(); $('buddy').dataset.mood = name;
+    ['closed', 'neutral', 'happy'].forEach(n => { $('eyes-' + n).style.display = n === name ? '' : 'none'; });
+  }
+  face('closed');
+  return {
+    toggle() { shown = !shown; try { localStorage.setItem('yt_viz_buddy', shown ? '1' : '0'); } catch {} apply(); setStatus(shown ? 'Headbop buddy is here.' : 'Headbop buddy hidden.'); },
+    move(values, kick) {
+      const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now;
+      document.body.classList.toggle('buddy-center', vizStyle === 'radial');
+      if (!shown) return;
+      let bass = 0; for (let i = 0; i < 8; i++) bass += values[i] / 8;
+      power += (Math.min(1, bass) - power) * (bass > power ? .3 : .06);
+      /* eyes: closed for silence or a slow song, neutral for a soft beat, happy for a strong one */
+      level += (Math.min(1, bass) - level) * (bass > level ? .2 : .025);
+      const tempo = V8.bpm(), quiet = mode !== 'real' || level < .12, slow = tempo > 0 && tempo < 95;
+      const want = quiet || slow ? 'closed' : level > (mood === 'happy' ? .42 : .52) ? 'happy' : 'neutral';
+      if (now - moodAt > 700) face(want);           // short hold so the eyes do not flicker
+      beats += dt * (tempo || 96) / 60;          // one swing to one side per beat
+      const hit = kick > .9;
+      if (hit && !was) { beats += (Math.round(beats) - beats) * .5; dip = 1; }   // pull the swing onto the kick
+      was = hit; dip *= Math.pow(.02, dt);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const tilt = still ? 0 : Math.cos(Math.PI * beats) * (3 + power * 22) * Math.min(1, power * 6);
+      const drop = still ? 0 : dip * power * 9;
+      head.setAttribute('transform', `translate(${tilt * .35} ${drop}) rotate(${tilt} 100 124)`);
+      body.setAttribute('transform', `translate(${tilt * .1} ${drop * .4})`);
+    }
+  };
 })();
 
 /* ---- four new visual styles ---- */
